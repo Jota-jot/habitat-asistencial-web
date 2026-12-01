@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HÁBITAT ONE · Evidencia pública</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#586575;--line:#d8dee6;--ok:#137547;--bad:#b42318;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 48px}header{padding:22px 0 16px}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:8px 0}p{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:#526174}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #17212b0a}
+.status{display:inline-block;border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:700;background:#e8f5ee;color:var(--ok)}
+#results{list-style:none;padding:0;margin:0}#results li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}#results li:last-child{border:0}.mark{font-weight:800;min-width:24px}.ok{color:var(--ok)}.fail{color:var(--bad)}
+button{border:0;border-radius:10px;padding:12px 18px;background:#173d63;color:white;font-weight:700;font-size:1rem;cursor:pointer;width:100%}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f6;padding:12px;border-radius:10px;font-size:.82rem}
+.small{font-size:.88rem}.warning{border-left:4px solid #bd7a19;padding-left:12px}.foot{font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Prueba pública · acceso web · móvil y escritorio</div><h1>HÁBITAT ONE</h1><p>Verificador de evidencia — cápsula demostrativa v0.1</p><span id="overall" class="status">Pendiente de ejecutar</span></header>
+<section class="card"><h2>Comprobaciones ejecutables</h2><p class="small">Las pruebas se ejecutan en este navegador. No requieren instalar Python, descargar ZIP ni crear carpetas.</p><ul id="results"><li><span class="mark">…</span><span>Esperando ejecución</span></li></ul><button id="run">Ejecutar las pruebas ahora</button></section>
+<section class="card"><h2>Artefacto de evidencia</h2><p>Contenido sintético usado para comprobar la huella SHA-256:</p><pre id="evidence">HABITAT ONE — evidencia pública de demostración
+Contenido sintético. No representa ejecución de agentes reales.</pre><p class="small">SHA-256 esperado:</p><code id="expected">b9d8c68adec8607b92930977427da7ddf953436de3c11b84186810a44c900bc8</code></section>
+<section class="card"><h2>Qué demuestra y qué no</h2><p><strong>Demuestra:</strong> que esta página pública carga, que el navegador acepta un contrato de prueba válido, rechaza uno inválido y calcula la huella del contenido de demostración.</p><p class="warning"><strong>No demuestra:</strong> que los agentes de la factoría hayan ejecutado tareas, que exista integración con HÁBITAT ONE ni que una organización haya certificado el resultado.</p></section>
+<footer class="foot">Versión 0.1 · Sin datos personales · Sin llamadas a servicios externos · Código ejecutado en el navegador del visitante.</footer>
+</main>
+<script>
+const valid={id:"H1-WORK-0001",project:"HABITAT-ONE",layer:"C4",owner:"F07",task:"Prueba pública de contrato",deliverable:{path:"evidence-demo.txt",sha256:null},acceptance:["evidencia_localizable"],privacy:"sin_datos_personales_reales",approval:"pending",status:"pending",evidence:[],events:[]};
+const invalid={...valid,id:"ID-INCORRECTO",layer:"C9"};
+function accepts(x){return typeof x.id==="string"&&/^H1-WORK-[0-9]{4,}$/.test(x.id)&&x.project==="HABITAT-ONE"&&/^C[1-6]$/.test(x.layer)&&typeof x.owner==="string"&&x.owner.length>0&&typeof x.task==="string"&&x.task.length>=5&&x.deliverable&&typeof x.deliverable.path==="string"&&Array.isArray(x.acceptance)&&x.acceptance.length>0&&["sin_datos_personales_reales","datos_sinteticos","revision_privacidad_requerida"].includes(x.privacy)&&["pending","not_required","approved","rejected"].includes(x.approval)&&["pending","assigned","in_progress","delivered","validated","sealed","blocked","rejected","reopened"].includes(x.status)&&Array.isArray(x.evidence)&&Array.isArray(x.events)}
+const evidence="HABITAT ONE — evidencia pública de demostración\nContenido sintético. No representa ejecución de agentes reales.\n";
+const expected="b9d8c68adec8607b92930977427da7ddf953436de3c11b84186810a44c900bc8";
+async function digest(s){const bytes=new TextEncoder().encode(s);const hash=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function run(){const tests=[];tests.push(["La página se ejecuta en un navegador",typeof document!=="undefined"]);tests.push(["El contrato válido es aceptado",accepts(valid)]);tests.push(["El contrato inválido es rechazado",!accepts(invalid)]);tests.push(["La huella SHA-256 coincide",await digest(evidence)===expected]);const list=document.querySelector("#results");list.innerHTML="";for(const [label,ok] of tests){const li=document.createElement("li");li.innerHTML='<span class="mark '+(ok?"ok":"fail")+'">'+(ok?"✓":"✗")+'</span><span></span>';li.lastChild.textContent=label;list.appendChild(li)}const passed=tests.filter(t=>t[1]).length;const badge=document.querySelector("#overall");badge.textContent=passed+"/"+tests.length+" comprobaciones superadas";badge.style.background=passed===tests.length?"#e8f5ee":"#fff0ef";badge.style.color=passed===tests.length?"#137547":"#b42318";document.querySelector("#run").textContent="Volver a ejecutar";return passed===tests.length}
+document.querySelector("#run").addEventListener("click",run);run().catch(e=>{document.querySelector("#overall").textContent="Error de ejecución";console.error(e)});
+</script></body></html>
