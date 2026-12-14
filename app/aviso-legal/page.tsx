@@ -20,7 +20,7 @@ export default function AvisoLegal() {
       </p>
       <ul className="list-disc space-y-1 pl-6">
         <li>Titular: {empresa.titular}</li>
-        <li>NIF/CIF: {empresa.cif}</li>
+        {empresa.cif ? <li>NIF/CIF: {empresa.cif}</li> : null}
         <li>Domicilio: {empresa.domicilio}</li>
         <li>Correo electrónico: {empresa.email}</li>
         <li>Teléfono: {empresa.telefono}</li>
@@ -31,8 +31,8 @@ export default function AvisoLegal() {
       <h2 className="text-xl font-bold text-[#1B3A6B]">2. Objeto</h2>
       <p>
         Este sitio web tiene carácter informativo. Da a conocer los servicios de organización de
-        apoyos en el hogar y de prestación de horas de servicio en domicilio de {empresa.nombreComercial},
-        y permite a las personas interesadas solicitar información.
+        apoyos en el hogar y de prestación de horas de servicio en domicilio de{" "}
+        {empresa.nombreComercial}, y permite a las personas interesadas solicitar información.
       </p>
       <p>
         La información publicada no constituye una oferta contractual cerrada. Las condiciones de
