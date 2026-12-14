@@ -118,15 +118,9 @@ export default function Footer() {
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-white/40 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Hábitat Asistencial. Todos los derechos reservados.</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Información legal">
-            <Link href="/aviso-legal" className="hover:text-white">
-              Aviso legal
-            </Link>
-            <Link href="/privacidad" className="hover:text-white">
-              Privacidad
-            </Link>
-            <Link href="/cookies" className="hover:text-white">
-              Cookies
-            </Link>
+            <Link href="/aviso-legal" className="hover:text-white">Aviso legal</Link>
+            <Link href="/privacidad" className="hover:text-white">Privacidad</Link>
+            <Link href="/cookies" className="hover:text-white">Cookies</Link>
           </nav>
         </div>
       </div>
