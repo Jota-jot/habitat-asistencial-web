@@ -21,7 +21,7 @@ export default function Privacidad() {
       <h2 className="text-xl font-bold text-[#1B3A6B]">1. Responsable del tratamiento</h2>
       <ul className="list-disc space-y-1 pl-6">
         <li>Responsable: {empresa.titular}</li>
-        <li>NIF/CIF: {empresa.cif}</li>
+        {empresa.cif ? <li>NIF/CIF: {empresa.cif}</li> : null}
         <li>Domicilio: {empresa.domicilio}</li>
         <li>Correo electrónico: {empresa.email}</li>
         <li>Teléfono: {empresa.telefono}</li>
@@ -126,7 +126,7 @@ export default function Privacidad() {
         imágenes ni testimonios identificables sin autorización escrita.
       </p>
 
-      <h2 className="text-xl font-bold text-[#1B3A6B]">8. Menores</h2>
+      <h2 className="text-xl font-bold [text-#1B3A6B]">8. Menores</h2>
       <p>
         Los servicios se dirigen a personas adultas y a sus familias. No recogemos datos de menores de
         14 años de forma consciente. Si crees que hemos recibido datos de un menor sin autorización,
