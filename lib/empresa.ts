@@ -1,8 +1,8 @@
 // Datos del titular de la web. Si cambia alguno, se cambia aqui.
 export const empresa = {
   nombreComercial: "Hábitat Asistencial",
-  titular: "PENDIENTE-TITULAR",
-  cif: "PENDIENTE-CIF",
+  titular: "Hábitat Asistencial",
+  cif: "",
   domicilio: "Calle Barberán y Collar 2, Bajo D, 28806 Alcalá de Henares, Madrid",
   email: "habitatasistencial@gmail.com",
   telefono: "+34 635 332 019",
