@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import CookieBanner from "@/components/habitat/cookie-banner";
+import ConsentWidgets from "@/components/habitat/consent-widgets";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "prevención dependencia",
   ],
   metadataBase: new URL("https://www.habitatasistencial.es"),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Hábitat Asistencial | Apoyos en el hogar",
     description:
@@ -61,16 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} antialiased`}>
         {children}
         <Toaster />
-        <div
-          dangerouslySetInnerHTML={{
-            __html:
-              '<elevenlabs-convai agent-id="agent_0801m7j75b5zfc8thw4n8smzpp30"></elevenlabs-convai>',
-          }}
-        />
-        <Script
-          src="https://unpkg.com/@elevenlabs/convai-widget-embed"
-          strategy="afterInteractive"
-        />
+        <CookieBanner />
+        <ConsentWidgets />
       </body>
     </html>
   );

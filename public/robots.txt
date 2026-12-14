@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://habitatasistencial.es/sitemap.xml
+Sitemap: https://www.habitatasistencial.es/sitemap.xml
